@@ -1,0 +1,22 @@
+Model,Noise Level,Dropout Accuracy,Mixout Accuracy
+albert-base-v2,Clean,0.5092,0.5092
+albert-base-v2,10% Noise,0.5172,0.5092
+albert-base-v2,20% Noise,0.5092,0.5092
+huawei-noah/TinyBERT_General_4L_312D,Clean,0.8532,0.8612
+huawei-noah/TinyBERT_General_4L_312D,10% Noise,0.8177,0.8119
+huawei-noah/TinyBERT_General_4L_312D,20% Noise,0.828,0.8303
+distilbert-base-uncased,Clean,0.8635,0.8612
+distilbert-base-uncased,10% Noise,0.867,0.8475
+distilbert-base-uncased,20% Noise,0.8245,0.8062
+sentence-transformers/all-MiniLM-L6-v2,Clean,0.8463,0.8521
+sentence-transformers/all-MiniLM-L6-v2,10% Noise,0.828,0.7787
+sentence-transformers/all-MiniLM-L6-v2,20% Noise,0.789,0.8234
+google/mobilebert-uncased,Clean,0.5046,0.5803
+google/mobilebert-uncased,10% Noise,0.5849,0.539
+google/mobilebert-uncased,20% Noise,0.4966,0.5115
+sentence-transformers/all-MiniLM-L12-v2,Clean,0.867,0.8658
+sentence-transformers/all-MiniLM-L12-v2,10% Noise,0.8647,0.8326
+sentence-transformers/all-MiniLM-L12-v2,20% Noise,0.8417,0.82
+prajjwal1/bert-tiny,Clean,0.7466,0.7603
+prajjwal1/bert-tiny,10% Noise,0.7282,0.7638
+prajjwal1/bert-tiny,20% Noise,0.7328,0.6869
