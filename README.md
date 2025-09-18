@@ -1,77 +1,48 @@
 # Dropout vs Mixout under Label Noise across BERT Variants
 
-This project reproduces and extends the paper:  
-[*Fine-tuning Pretrained Language Models with Mixout* (Miyato et al., 2020)](https://arxiv.org/abs/1909.11299).
+##  Summary
+This project reproduces and extends *Mixout* (Miyato et al., 2020).  
+We fine-tuned multiple BERT-family models (**ALBERT, TinyBERT, DistilBERT, MiniLM, MobileBERT, MiniLM-L12, BERT-tiny**)  
+on the **SST-2 sentiment classification dataset** with **0%, 10%, and 20% label noise**.  
 
-We fine-tuned multiple lightweight BERT-family models  
-(**ALBERT, TinyBERT, DistilBERT, MiniLM, MobileBERT, MiniLM-L12, BERT-tiny**)  
-on the **SST-2 sentiment classification dataset** under three conditions:  
-- Clean data (0% noise)  
-- 10% noisy labels  
-- 20% noisy labels  
-
-We compared **Dropout** vs **Mixout** as regularization techniques.
+We compared **Dropout vs Mixout** and analyzed the effect of noise on model robustness.
 
 ---
 
-##  Results (Per Model)
-
-### DistilBERT
-![DistilBERT Results](results_distilbert-base-uncased.png)
-
-### ALBERT
-![ALBERT Results](results_albert-base-v2.png)
-
-### TinyBERT
-![TinyBERT Results](results_huawei-noah_TinyBERT_General_4L_312D.png)
-
-### MiniLM-L6
-![MiniLM Results](results_sentence-transformers_all-MiniLM-L6-v2.png)
-
-### MobileBERT
-![MobileBERT Results](results_google_mobilebert-uncased.png)
-
-### MiniLM-L12
-![MiniLM-L12 Results](results_sentence-transformers_all-MiniLM-L12-v2.png)
-
-### BERT-tiny
-![BERT-tiny Results](results_prajjwal1_bert-tiny.png)
+## ⚙ Method
+- **Dataset**: SST-2 (from GLUE)  
+- **Models**: ALBERT, TinyBERT, DistilBERT, MiniLM, MobileBERT, MiniLM-L12, BERT-tiny  
+- **Training**: 2 epochs, AdamW optimizer, learning rate = 5e-5  
+- **Regularization**: Dropout (baseline) vs Mixout (extension)  
+- **Noise**: 0%, 10%, 20% random label flips  
 
 ---
 
-##  Comparison Across Models
+##  Results
 
-### Clean Data
-![Comparison Clean](comparison_Clean.png)
+Full results: [`all_results.csv`](all_results.csv)
 
-### 10% Noise
-![Comparison 10% Noise](comparison_10pct_Noise.png)
+### Per-Model Results
+![DistilBERT Results](results_distilbert-base-uncased.png)  
+![ALBERT Results](results_albert-base-v2.png)  
+![TinyBERT Results](results_huawei-noah_TinyBERT_General_4L_312D.png)  
+![MiniLM Results](results_sentence-transformers_all-MiniLM-L6-v2.png)  
+![MobileBERT Results](results_google_mobilebert-uncased.png)  
+![MiniLM-L12 Results](results_sentence-transformers_all-MiniLM-L12-v2.png)  
+![BERT-tiny Results](results_prajjwal1_bert-tiny.png)  
 
-### 20% Noise
-![Comparison 20% Noise](comparison_20pct_Noise.png)
-
----
-
-##  Full Results Table
-The complete results are available in [`all_results.csv`](all_results.csv).
+### Comparison Across Models
+![Comparison Clean](comparison_Clean.png)  
+![Comparison 10% Noise](comparison_10pct_Noise.png)  
+![Comparison 20% Noise](comparison_20pct_Noise.png)  
 
 ---
 
 ##  How to Run
-
-1. Clone the repo:
-   ```bash
-   git clone https://github.com/sohamgupta779-art/mixout-noise-experiment.git
-   cd mixout-noise-experiment
-Install requirements:
-
-bash
-Copy code
+```bash
+git clone https://github.com/sohamgupta779-art/mixout-noise-experiment.git
+cd mixout-noise-experiment
 pip install -r requirement.txt
-Run experiment:
-
-bash
-Copy code
 python mixout-noise-experiment.py
  Citation
 Adapted from:
