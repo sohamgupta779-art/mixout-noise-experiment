@@ -9,7 +9,7 @@ We compared **Dropout vs Mixout** and analyzed the effect of noise on model robu
 
 ---
 
-## ⚙ Method
+##  Method
 - **Dataset**: SST-2 (from GLUE)  
 - **Models**: ALBERT, TinyBERT, DistilBERT, MiniLM, MobileBERT, MiniLM-L12, BERT-tiny  
 - **Training**: 2 epochs, AdamW optimizer, learning rate = 5e-5  
